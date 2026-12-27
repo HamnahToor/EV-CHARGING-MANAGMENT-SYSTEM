@@ -117,6 +117,31 @@ public static void saveToFile() {
     } catch (IOException e) {
         System.out.println("Could not save customers: " + e.getMessage());
     }
+}
+public static void loadFromFile() {
+    File file = new File(FILE_NAME);
+    if (!file.exists()) {
+        return;
+    }
+    customers.clear();
+    try (BufferedReader in = new BufferedReader(new FileReader(file))) {
+        String line;
+        while ((line = in.readLine()) != null) {
+            String[] p = line.split("\\|");
+            if (p.length == 4) {
+                customers.add(new Customer(p[0], p[1], p[2], p[3]));
+            }
+        }
+    } catch (IOException e) {
+        System.out.println("Could not load customers: " + e.getMessage());
+    }
 }}
+
+
+
+
+
+
+
 
 
