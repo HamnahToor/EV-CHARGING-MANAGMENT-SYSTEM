@@ -6,4 +6,25 @@ public class Customer {
     private String name;
     private String email;
     private String phoneNumber;
-}
+
+
+    public Customer(String CustomerId, String name, String email, String phoneNumber) {
+        this.CustomerId = CustomerId;
+        this.name = name;
+        this.email = email;
+        this.phoneNumber = phoneNumber;
+    }
+
+    public String getCustomerId() {
+        return CustomerId;
+    }
+    public String getName() {
+        return name;
+    }
+    public String getEmail() {
+        return email;
+    }
+    public String getPhoneNumber() {
+        return phoneNumber;
+
+    }}
