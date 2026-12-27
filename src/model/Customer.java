@@ -40,4 +40,24 @@ public void setEmail(String email) {
     }
 public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
-    }}
+    }
+
+public void displayDetails() {
+    System.out.println("ID: " + CustomerId + " | Name: " + name
+            + " | Email: " + email + " | Phone: " + phoneNumber);
+}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
