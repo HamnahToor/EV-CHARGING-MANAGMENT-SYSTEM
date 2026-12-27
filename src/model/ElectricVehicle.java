@@ -126,7 +126,7 @@ public static boolean update(String id, String model, String regNo, double capac
         v.setBatteryCapacity(capacity);
           return true;
 }}
-
+private static final String FILE_NAME = "vehicles.txt";
 
 
 
