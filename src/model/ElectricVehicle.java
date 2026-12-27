@@ -125,8 +125,19 @@ public static boolean update(String id, String model, String regNo, double capac
         v.setRegistrationNumber(regNo);
         v.setBatteryCapacity(capacity);
           return true;
-}}
+}
 private static final String FILE_NAME = "vehicles.txt";
+
+public static void saveToFile() {
+
+    try (PrintWriter out = new PrintWriter (new FileWriter(FILE_NAME))) {
+        for (ElectricVehicle v :vehicles) {
+            out.println(v.vehicleId + "|"+ v.model +"|" + v.registrationNumber+"|" + v.batteryCapacity + "|" + v.owner.getCustomerId());
+        }
+    } catch (IOException e) {
+          System.out.println("Could not save vehicles: " + e.getMessage());
+    }
+}}
 
 
 
