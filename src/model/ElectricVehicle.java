@@ -65,9 +65,12 @@ public void setOwner(Customer owner) {
 public void displayDetails() {
     System.out.println("ID: " + vehicleId + "| Model: " + model + " | Reg No: " + registrationNumber + " | Battery: " + batteryCapacity
             + " kWh| Owner: " + owner.getName());
-}}
-private static final ArrayList<ElectricVehicle> vehicles = new ArrayList<>();
+}
+     private static final ArrayList<ElectricVehicle> vehicles = new ArrayList<>();
 
+     private static boolean isValid(String value) {
+       return value != null && !value.trim().isEmpty() && !value.contains("|");
+}}
 
 
 
