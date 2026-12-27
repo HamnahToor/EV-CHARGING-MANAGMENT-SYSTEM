@@ -78,8 +78,18 @@ public static ElectricVehicle findById(String id) {
         }
     }
     return null;
-}}
+}
+public static boolean addVehicle(String id, String model, String regNo,
+                                 double capacity, String customerId) {
 
+    Customer owner = Customer.findById(customerId);
+       if (owner == null || !isValid(id) || !isValid(model) || !isValid(regNo)
+            || capacity <= 0 ||findById(id)!= null) {
+        return false;
+    }
+      vehicles.add(new ElectricVehicle(id,model,regNo,capacity, owner));
+    return true;
+}}
 
 
 
