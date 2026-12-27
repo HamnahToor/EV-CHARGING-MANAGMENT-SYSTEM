@@ -48,6 +48,18 @@ public void displayDetails() {
 }}
 private static final ArrayList<Customer> customers = new ArrayList<>();
 
+private static boolean isValid(String value) {
+    return value != null && !value.trim().isEmpty() && !value.contains("|");
+}
+
+public static Customer findById(String id) {
+    for (Customer c : customers) {
+        if (c.CustomerId.equalsIgnoreCase(id)) {
+            return c;
+        }
+    }
+    return null;
+}
 
 
 
