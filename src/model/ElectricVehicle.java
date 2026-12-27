@@ -28,9 +28,23 @@ public class ElectricVehicle {
             this.batteryCapacity = batteryCapacity;
             this.owner = owner;
         }
-    }
 
 
+public String getVehicleId() {
+    return vehicleId;
+}
+public String getModel() {
+    return model;
+}
+public String getRegistrationNumber() {
+    return registrationNumber;
+}
+public double getBatteryCapacity() {
+    return batteryCapacity;
+}
+public Customer getOwner() {
+    return owner;
+}}
 
 
 
