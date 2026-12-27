@@ -60,9 +60,12 @@ public void setBatteryCapacity(double capacity) {
 }
 public void setOwner(Customer owner) {
     this.owner = owner;
+}
+
+public void displayDetails() {
+    System.out.println("ID: " + vehicleId + "| Model: " + model + " | Reg No: " + registrationNumber + " | Battery: " + batteryCapacity
+            + " kWh| Owner: " + owner.getName());
 }}
-
-
 
 
 
