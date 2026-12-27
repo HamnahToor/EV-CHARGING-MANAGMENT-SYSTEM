@@ -95,4 +95,15 @@ public class Customer {
             c.displayDetails();
         }
     }
+
+    public static boolean update(String id, String name, String email, String phone) {
+        Customer c = findById(id);
+        if (c == null || !isValid(name) || !isValid(email) || !isValid(phone)) {
+            return false;
+        }
+        c.setName(name);
+        c.setEmail(email);
+        c.setPhoneNumber(phone);
+        return true;
+    }
 }
