@@ -106,4 +106,17 @@ public class Customer {
         c.setPhoneNumber(phone);
         return true;
     }
-}
+
+private static final String FILE_NAME = "customers.txt";
+
+public static void saveToFile() {
+    try (PrintWriter out = new PrintWriter(new FileWriter(FILE_NAME))) {
+        for (Customer c : customers) {
+            out.println(c.customerId + "|" + c.name + "|" + c.email + "|" + c.phoneNumber);
+        }
+    } catch (IOException e) {
+        System.out.println("Could not save customers: " + e.getMessage());
+    }
+}}
+
+
