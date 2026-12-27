@@ -111,9 +111,21 @@ public class ElectricVehicle {
                 found = true;
             }
         }
-    }
-}
+  if   (!found) {
+        System.out.println("No vehicles found for this customer.");
+        }
+                }
 
+public static boolean update(String id, String model, String regNo, double capacity) {
+    ElectricVehicle v = findById(id);
+    if (v == null || !isValid(model) ||!isValid(regNo) ||capacity <= 0) {
+           return false;
+    }
+        v.setModel(model);
+        v.setRegistrationNumber(regNo);
+        v.setBatteryCapacity(capacity);
+          return true;
+}}
 
 
 
