@@ -46,7 +46,7 @@ public void displayDetails() {
     System.out.println("ID: " + CustomerId + " | Name: " + name
             + " | Email: " + email + " | Phone: " + phoneNumber);
 }}
-
+private static final ArrayList<Customer> customers = new ArrayList<>();
 
 
 
