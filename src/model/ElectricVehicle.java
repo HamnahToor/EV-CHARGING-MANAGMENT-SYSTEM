@@ -90,7 +90,9 @@ public static boolean addVehicle(String id, String model, String regNo,
       vehicles.add(new ElectricVehicle(id,model,regNo,capacity, owner));
     return true;
 }}
-
+public static void viewByCustomer(String customerId) {
+    boolean found = false;
+    for (ElectricVehicle v : vehicles) {
 
 
 
