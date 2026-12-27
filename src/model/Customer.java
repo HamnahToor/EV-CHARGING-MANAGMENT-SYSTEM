@@ -85,4 +85,14 @@ public class Customer {
         customers.add(new Customer(id, name, email, phone));
         return true;
     }
+
+
+    public static void viewAll() {
+        if (customers.isEmpty()) {
+            System.out.println("No customers found.");
+        }
+        for (Customer c : customers) {
+            c.displayDetails();
+        }
+    }
 }
