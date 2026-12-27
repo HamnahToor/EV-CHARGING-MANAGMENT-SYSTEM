@@ -16,4 +16,32 @@ public class ElectricVehicle {
     private String registrationNumber;
     private double batteryCapacity;
     private Customer owner;
-}
+
+    public ElectricVehicle() {
+
+    }
+    public ElectricVehicle(String vehicleId, String model, String registrationNumber,
+        double batteryCapacity, Customer owner){
+            this.vehicleId = vehicleId;
+            this.model = model;
+            this.registrationNumber = registrationNumber;
+            this.batteryCapacity = batteryCapacity;
+            this.owner = owner;
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
