@@ -137,6 +137,27 @@ public static void saveToFile() {
     } catch (IOException e) {
           System.out.println("Could not save vehicles: " + e.getMessage());
     }
+}
+public static void loadFromFile() {
+    File file = new File(FILE_NAME);
+    if (!file.exists()) {
+        return;
+    }
+    vehicles.clear();
+    try (BufferedReader in = new BufferedReader(new FileReader(file))) {
+        String line;
+
+        while ((line = in.readLine())!= null) {
+
+            String[] p = line.split  ("\\|");
+            if (p.length == 5) {
+
+                addVehicle(p[0], p[1],p[2], Double.parseDouble(p[3]), p[4]);
+            }
+        }
+    } catch (IOException | NumberFormatException e) {
+        System.out.println("Could not load vehicles: " + e.getMessage());
+    }
 }}
 
 
