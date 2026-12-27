@@ -44,8 +44,23 @@ public double getBatteryCapacity() {
 }
 public Customer getOwner() {
     return owner;
-}}
+}
 
+public void setVehicleId(String vehicleId) {
+    this.vehicleId = vehicleId;
+}
+public void setModel(String model) {
+    this.model = model;
+}
+public void setRegistrationNumber(String number) {
+    this.registrationNumber = number;
+}
+public void setBatteryCapacity(double capacity) {
+    this.batteryCapacity = capacity;
+}
+public void setOwner(Customer owner) {
+    this.owner = owner;
+}}
 
 
 
