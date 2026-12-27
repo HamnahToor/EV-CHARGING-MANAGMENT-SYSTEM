@@ -1,75 +1,88 @@
 package model;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.util.ArrayList;
+
 public class Customer {
 
-    private String CustomerId;
+    private String customerId;
     private String name;
     private String email;
     private String phoneNumber;
 
+    public Customer() {
+    }
 
-    public Customer(String CustomerId, String name, String email, String phoneNumber) {
-        this.CustomerId = CustomerId;
+    public Customer(String customerId, String name, String email, String phoneNumber) {
+        this.customerId = customerId;
         this.name = name;
         this.email = email;
         this.phoneNumber = phoneNumber;
     }
 
     public String getCustomerId() {
-        return CustomerId;
+        return customerId;
     }
+
     public String getName() {
         return name;
     }
+
     public String getEmail() {
         return email;
     }
+
     public String getPhoneNumber() {
         return phoneNumber;
-
     }
 
-public void setCustomerId(String customerId) {
-        this.CustomerId = customerId;
+    public void setCustomerId(String customerId) {
+        this.customerId = customerId;
     }
-public void setName(String name) {
+
+    public void setName(String name) {
         this.name = name;
     }
-public void setEmail(String email) {
+
+    public void setEmail(String email) {
         this.email = email;
     }
-public void setPhoneNumber(String phoneNumber) {
+
+    public void setPhoneNumber(String phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
 
-public void displayDetails() {
-    System.out.println("ID: " + CustomerId + " | Name: " + name
-            + " | Email: " + email + " | Phone: " + phoneNumber);
-}}
-private static final ArrayList<Customer> customers = new ArrayList<>();
-
-private static boolean isValid(String value) {
-    return value != null && !value.trim().isEmpty() && !value.contains("|");
-}
-
-public static Customer findById(String id) {
-    for (Customer c : customers) {
-        if (c.CustomerId.equalsIgnoreCase(id)) {
-            return c;
-        }
+    public void displayDetails() {
+        System.out.println("ID: " + customerId + " | Name: " + name
+                + " | Email: " + email + " | Phone: " + phoneNumber);
     }
-    return null;
+
+    private static final ArrayList<Customer> customers = new ArrayList<>();
+
+    private static boolean isValid(String value) {
+        return value != null && !value.trim().isEmpty() && !value.contains("|");
+    }
+
+    public static Customer findById(String id) {
+        for (Customer c : customers) {
+            if (c.customerId.equalsIgnoreCase(id)) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    public static boolean register(String id, String name, String email, String phone) {
+        if (!isValid(id) || !isValid(name) || !isValid(email) || !isValid(phone)
+                || findById(id) != null) {
+            return false;
+        }
+        customers.add(new Customer(id, name, email, phone));
+        return true;
+    }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
