@@ -70,8 +70,15 @@ public void displayDetails() {
 
      private static boolean isValid(String value) {
        return value != null && !value.trim().isEmpty() && !value.contains("|");
+}
+public static ElectricVehicle findById(String id) {
+    for (ElectricVehicle v : vehicles) {
+        if (v.vehicleId.equalsIgnoreCase(id)) {
+            return v;
+        }
+    }
+    return null;
 }}
-
 
 
 
