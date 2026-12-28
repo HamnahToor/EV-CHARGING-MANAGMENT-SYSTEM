@@ -122,6 +122,39 @@ public class ChargingManager {
         System.out.println("Charging session ended successfully!");
     }
 
+     public void createPayment(String paymentID, String sessionID, String paymentMethod){
+        ChargingSession session = getSessionByID(sessionID);
+        if(session==null){
+            throw new IllegalArgumentException("Session not found.");
+
+
+
+        }
+
+         if(!session.getStatus().equals("COMPLETED")){
+             throw new IllegalArgumentException("Session is not completed yet.");
+         }
+         if (paymentID == null || paymentID.isEmpty()) {
+             throw new IllegalArgumentException("Payment ID cannot be empty.");
+         }
+
+         for (int i = 0; i < payments.size(); i++) {
+
+             if (payments.get(i).getPaymentID().equals(paymentID)) {
+                 throw new IllegalArgumentException("Payment ID already exists.");
+             }
+
+         }
+         Payment payment = new Payment(paymentID, session, paymentMethod);
+          payments.add(payment);
+          payment.processPayment();
+         System.out.println("payment processed successfully!");
+
+
+     }
+
+
+
 
 
 }

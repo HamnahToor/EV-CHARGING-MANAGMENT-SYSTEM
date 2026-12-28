@@ -2,6 +2,8 @@ package app;
 
 import model.ChargingPort;
 import model.ChargingStation;
+import model.ChargingSession;
+import service.ChargingManager;
 
 import java.util.Scanner;
 
@@ -9,6 +11,8 @@ public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         ChargingStation station = new ChargingStation();
+        ChargingManager manager = new ChargingManager(station);
+
         int MainChoice, Choice;
 
         do {
@@ -67,22 +71,19 @@ public class Main {
                 System.out.println("\nSelected Port Details");
                 P.Display(PercentageRequired, BatteryCapacity,CurrentPercentage,PercentageRequired-CurrentPercentage);
 
-                P.StartCharging();
+                manager.startSession("S001", PortID, 50);
 
             } else if (MainChoice == 2) {
-                System.out.println("\nEnter PortID to Stop Charging: ");
 
-                String PortID = sc.next().toUpperCase();
+                System.out.println("\nEnter Session ID: ");
+                String SessionID = sc.next().toUpperCase();
 
-                ChargingPort P = station.GetPortByID(PortID);
+                System.out.println("Enter Energy Consumed (KWH): ");
+                double EnergyConsumed = sc.nextDouble();
 
-                if (P == null) {
+                manager.endSession(SessionID, EnergyConsumed);
 
-                    System.out.println("Port Not Found");
-                } else {
-
-                    P.StopCharging();
-                }
+                System.out.println("Session completed!");
             } else if (MainChoice == 3) {
 
                 System.out.println("Thank You for Using EV Charging Station");
