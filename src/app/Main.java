@@ -3,6 +3,9 @@ package app;
 import model.ChargingPort;
 import model.ChargingStation;
 import service.ChargingManager;
+import model.Customer;
+import model.ElectricVehicle;
+import service.FileHandler;
 
 import java.util.Scanner;
 
@@ -11,6 +14,7 @@ public class Main {
         Scanner sc = new Scanner(System.in);
         ChargingStation station = new ChargingStation();
         ChargingManager manager = new ChargingManager(station);
+        FileHandler.loadAll(manager, station);
 
         int MainChoice, Choice;
 
@@ -21,7 +25,11 @@ public class Main {
             System.out.println("3. Make Payment");
             System.out.println("4. View All Sessions");
             System.out.println("5. View All Payments");
-            System.out.println("6. Exit");
+            System.out.println("6. Register Customer");
+            System.out.println("7. Add Electric Vehicle");
+            System.out.println("8. View All Customers");
+            System.out.println("9. View Customer Vehicles");
+            System.out.println("10. Exit");
 
             System.out.print("Enter Choice: ");
             MainChoice = sc.nextInt();
@@ -140,17 +148,69 @@ public class Main {
             } else if (MainChoice == 5) {
 
                 manager.displayAllPayments();
-
             } else if (MainChoice == 6) {
 
-                System.out.println("Thank You for Using EV Charging Station");
+                System.out.println("\n===== REGISTER CUSTOMER =====");
 
+                System.out.print("Enter Customer ID: ");
+                String customerID = sc.next();
+
+                System.out.print("Enter Customer Name: ");
+                String name = sc.next();
+
+                System.out.print("Enter Email: ");
+                String email = sc.next();
+
+                System.out.print("Enter Phone Number: ");
+                String phone = sc.next();
+
+                if (Customer.register(customerID, name, email, phone)) {
+                    System.out.println("Customer registered successfully!");
+                } else {
+                    System.out.println("Customer registration failed. Check details or duplicate ID.");
+                }
+
+            } else if (MainChoice == 7) {
+
+                System.out.println("\n===== ADD ELECTRIC VEHICLE =====");
+
+                System.out.print("Enter Vehicle ID: ");
+                String vehicleID = sc.next();
+
+                System.out.print("Enter Vehicle Model: ");
+                String model = sc.next();
+
+                System.out.print("Enter Registration Number: ");
+                String regNo = sc.next();
+
+                System.out.print("Enter Battery Capacity (KWH): ");
+                double capacity = sc.nextDouble();
+
+                System.out.print("Enter Owner Customer ID: ");
+                String customerID = sc.next();
+
+                if (ElectricVehicle.addVehicle(vehicleID, model, regNo, capacity, customerID)) {
+                    System.out.println("Electric vehicle added successfully!");
+                } else {
+                    System.out.println("Vehicle registration failed. Check details, battery capacity, or owner ID.");
+                }
+            } else if (MainChoice == 8) {
+                Customer.viewAll(); } else if (MainChoice == 9) {
+
+                System.out.print("Enter Customer ID: ");
+                String customerID = sc.next();
+
+                ElectricVehicle.viewByCustomer(customerID);}
+            else if (MainChoice == 10) {
+
+                System.out.println("Thank You for Using EV Charging Station");
+                FileHandler.saveAll(manager);
             }else {
 
                 System.out.println("Invalid Choice");
             }
 
-        } while (MainChoice != 6);
+        } while (MainChoice != 10);
     }
 }
 
