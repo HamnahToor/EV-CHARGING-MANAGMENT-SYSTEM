@@ -2,7 +2,6 @@ package app;
 
 import model.ChargingPort;
 import model.ChargingStation;
-import model.ChargingSession;
 import service.ChargingManager;
 
 import java.util.Scanner;
@@ -16,13 +15,18 @@ public class Main {
         int MainChoice, Choice;
 
         do {
+            System.out.println("\n===== EV CHARGING MANAGEMENT SYSTEM =====");
             System.out.println("1. Start Charging");
             System.out.println("2. Stop Charging");
-            System.out.println("3. Exit");
+            System.out.println("3. Make Payment");
+            System.out.println("4. View All Sessions");
+            System.out.println("5. View All Payments");
+            System.out.println("6. Exit");
 
             System.out.print("Enter Choice: ");
             MainChoice = sc.nextInt();
             if (MainChoice == 1) {
+                try{
                 System.out.println("Enter Total Vehicle Battery Capacity (KWH): ");
                 double BatteryCapacity = sc.nextDouble();
 
@@ -31,6 +35,18 @@ public class Main {
 
                 System.out.println("Enter Required Charging Percentage: ");
                 double PercentageRequired = sc.nextDouble();
+
+                    if (BatteryCapacity <= 0) {
+                        throw new IllegalArgumentException("Battery capacity must be greater than zero.");
+                    }
+
+                    if (CurrentPercentage < 0 || CurrentPercentage >= 100) {
+                        throw new IllegalArgumentException("Current percentage must be between 0 and 100.");
+                    }
+
+                    if (PercentageRequired <= CurrentPercentage || PercentageRequired > 100) {
+                        throw new IllegalArgumentException("Required percentage must be greater than current percentage and at most 100.");
+                    }
 
                 System.out.println("1. Slow Charging (AC)");
                 System.out.println("2. Fast Charging (DC)");
@@ -71,9 +87,17 @@ public class Main {
                 System.out.println("\nSelected Port Details");
                 P.Display(PercentageRequired, BatteryCapacity,CurrentPercentage,PercentageRequired-CurrentPercentage);
 
-                manager.startSession("S001", PortID, 50);
+                System.out.println("Enter Session ID:");
+                String SessionID = sc.next().toUpperCase();
+
+                manager.startSession(SessionID, PortID, 50);
+                } catch (IllegalArgumentException | IllegalStateException e) {
+                    System.out.println("Error: " + e.getMessage());
+                }
 
             } else if (MainChoice == 2) {
+                try{
+
 
                 System.out.println("\nEnter Session ID: ");
                 String SessionID = sc.next().toUpperCase();
@@ -84,15 +108,49 @@ public class Main {
                 manager.endSession(SessionID, EnergyConsumed);
 
                 System.out.println("Session completed!");
+                } catch (IllegalArgumentException | IllegalStateException e) {
+                    System.out.println("Error: " + e.getMessage());
+                }
+
             } else if (MainChoice == 3) {
+                try{
+
+
+                System.out.println("\nEnter Session ID:");
+                String SessionID = sc.next().toUpperCase();
+
+                System.out.println("Enter Payment ID:");
+                String PaymentID = sc.next().toUpperCase();
+
+                System.out.println("Enter Payment Method (CASH/CARD):");
+                String PaymentMethod = sc.next().toUpperCase();
+
+                manager.createPayment(PaymentID, SessionID, PaymentMethod);
+
+                manager.getPaymentByID(PaymentID).displayPayment();
+
+                } catch (IllegalArgumentException | IllegalStateException e) {
+                    System.out.println("Error: " + e.getMessage());
+                }
+
+            } else if (MainChoice == 4) {
+
+                manager.displayAllSessions();
+
+            } else if (MainChoice == 5) {
+
+                manager.displayAllPayments();
+
+            } else if (MainChoice == 6) {
 
                 System.out.println("Thank You for Using EV Charging Station");
-            } else {
+
+            }else {
 
                 System.out.println("Invalid Choice");
             }
 
-        } while (MainChoice != 3);
+        } while (MainChoice != 6);
     }
 }
 

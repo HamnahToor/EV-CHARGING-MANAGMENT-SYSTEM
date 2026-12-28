@@ -148,6 +148,11 @@ public class ChargingManager {
          if (paymentMethod == null || paymentMethod.isEmpty()) {
              throw new IllegalArgumentException("Payment method cannot be empty.");
          }
+
+         if (!paymentMethod.equalsIgnoreCase("CASH") &&
+                 !paymentMethod.equalsIgnoreCase("CARD")) {
+             throw new IllegalArgumentException("Invalid payment method. Use CASH or CARD.");
+         }
          for (int i = 0; i < payments.size(); i++) {
 
              if (payments.get(i).getSession().getSessionID().equalsIgnoreCase(sessionID)) {
