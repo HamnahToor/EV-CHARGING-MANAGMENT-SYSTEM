@@ -45,7 +45,7 @@ public class ChargingManager {
              return null;
          }
         for(int i = 0; i< sessions.size(); i++){
-            if (sessions.get(i).getSessionID().equals(sessionID)) {
+            if (sessions.get(i).getSessionID().equalsIgnoreCase(sessionID)) {
                 return sessions.get(i);
             }
         }
@@ -140,8 +140,18 @@ public class ChargingManager {
 
          for (int i = 0; i < payments.size(); i++) {
 
-             if (payments.get(i).getPaymentID().equals(paymentID)) {
+             if (payments.get(i).getPaymentID().equalsIgnoreCase(paymentID)) {
                  throw new IllegalArgumentException("Payment ID already exists.");
+             }
+
+         }
+         if (paymentMethod == null || paymentMethod.isEmpty()) {
+             throw new IllegalArgumentException("Payment method cannot be empty.");
+         }
+         for (int i = 0; i < payments.size(); i++) {
+
+             if (payments.get(i).getSession().getSessionID().equalsIgnoreCase(sessionID)) {
+                 throw new IllegalArgumentException("Payment already exists for this session.");
              }
 
          }
@@ -152,8 +162,54 @@ public class ChargingManager {
 
 
      }
+    public void displayAllSessions() {
 
+        if (sessions.isEmpty()) {
+            System.out.println("No charging sessions found.");
+            return;
+        }
 
+        for (int i = 0; i < sessions.size(); i++) {
+
+            System.out.println("\n----------------------------");
+            sessions.get(i).displaySession();
+
+        }
+
+    }
+
+    public Payment getPaymentByID(String paymentID) {
+
+        if (paymentID == null) {
+            return null;
+        }
+
+        for (int i = 0; i < payments.size(); i++) {
+
+            if (payments.get(i).getPaymentID().equalsIgnoreCase(paymentID)) {
+                return payments.get(i);
+            }
+
+        }
+
+        return null;
+    }
+
+    public void displayAllPayments() {
+
+        if (payments.isEmpty()) {
+            System.out.println("No payments found.");
+            return;
+        }
+
+        for (int i = 0; i < payments.size(); i++) {
+
+            System.out.println("\n----------------------------");
+            payments.get(i).displayPayment();
+
+        }
+
+    }
 
 
 
