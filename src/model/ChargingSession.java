@@ -6,10 +6,12 @@ public class ChargingSession {
     private double totalCost;
     private double rate;   // rate per kwh
     private String status;
+    private String portID;
 
-    public ChargingSession(String sessionID, double rate){
+    public ChargingSession(String sessionID,String portID, double rate){
 
         this.sessionID = sessionID;
+        this.portID = portID;
         this.rate = rate;
         this.energyConsumed= 0;
         this.totalCost=0;
@@ -38,6 +40,9 @@ public class ChargingSession {
     public double getEnergyConsumed(){
         return energyConsumed;
 
+    }
+    public String getPortID() {
+        return portID;
     }
 
     public double getTotalCost(){

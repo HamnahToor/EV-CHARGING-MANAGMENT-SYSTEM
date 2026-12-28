@@ -1,4 +1,6 @@
 package service;
+import model.ChargingPort;
+import model.ChargingStation;
 
 import model.ChargingSession;
 import model.Payment;
@@ -7,12 +9,87 @@ import java.util.ArrayList;
 
 public class ChargingManager {
 
-
+    private ChargingStation station;
     private ArrayList<ChargingSession> sessions;
     private ArrayList<Payment> payments;
 
-    public ChargingManager(){
+    public ChargingManager(ChargingStation station){
+        if (station == null) {
+            throw new IllegalArgumentException("Charging station cannot be null.");
+        }
+
         sessions = new ArrayList<>();
         payments = new ArrayList<>();
+        this.station = station;
     }
+
+    public void addSession(ChargingSession session){
+        sessions.add(session);
+    }
+
+    public void addPayment(Payment payment){
+
+        payments.add(payment);
+    }
+    public ArrayList<Payment> getPayments(){
+
+        return payments;
+    }
+
+    public ArrayList<ChargingSession> getSessions() {
+        return sessions;
+    }
+
+    public ChargingSession getSessionByID(String sessionID) {
+         if (sessionID == null){
+             return null;
+         }
+        for(int i = 0; i< sessions.size(); i++){
+            if (sessions.get(i).getSessionID().equals(sessionID)) {
+                return sessions.get(i);
+            }
+        }
+
+        return null;
+    }
+
+    public void startSession(String sessionID, String portID, double rate){
+
+        if (sessionID == null || sessionID.isEmpty()) {
+            throw new IllegalArgumentException("Session ID cannot be empty.");
+        }
+
+        if (portID == null || portID.isEmpty()) {
+            throw new IllegalArgumentException("Port ID cannot be empty.");
+        }
+
+        if (getSessionByID(sessionID) != null) {
+            throw new IllegalArgumentException("Session ID already exists.");
+        }
+
+        if (rate <= 0) {
+            throw new IllegalArgumentException("Charging rate must be greater than zero.");
+        }
+
+        ChargingPort port = station.GetPortByID(portID);
+
+        if (port == null){
+            throw new IllegalArgumentException("Invalid port ID.");
+
+        }
+
+        if (!port.IsAvailable()){
+            throw new IllegalStateException("this port is already occupied.");
+
+        }
+
+        ChargingSession session = new ChargingSession(sessionID, portID, rate);
+
+        port.StartCharging();
+        sessions.add(session);
+
+        System.out.println("Charging session started successfully!");
+    }
+
+
 }
