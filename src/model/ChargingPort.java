@@ -100,7 +100,7 @@ public class ChargingPort {
             System.out.println("Invalid Battery Information");
             return 0;
         }
-        if(CurrentPercentage<=0 || CurrentPercentage>100){
+        if(CurrentPercentage<0 || CurrentPercentage>=100){
             System.out.println("Invalid Current Percentage");
             return 0;
         }
