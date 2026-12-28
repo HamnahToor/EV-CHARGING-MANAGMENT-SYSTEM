@@ -92,4 +92,36 @@ public class ChargingManager {
     }
 
 
+    public void endSession(String sessionID, double energyConsumed){
+
+        ChargingSession session = getSessionByID(sessionID);
+
+        if (session == null) {
+            throw new IllegalArgumentException("Session not found.");
+        }
+
+        if (!session.getStatus().equals("ACTIVE")) {
+            throw new IllegalStateException("Session is already completed.");
+        }
+
+        if (energyConsumed < 0) {
+            throw new IllegalArgumentException("Energy consumed cannot be negative.");
+        }
+
+        ChargingPort port = station.GetPortByID(session.getPortID());
+
+        if (port == null) {
+            throw new IllegalStateException("Session's charging port was not found.");
+        }
+
+        session.setEnergyConsumed(energyConsumed);
+        session.endSession();
+
+        port.StopCharging();
+
+        System.out.println("Charging session ended successfully!");
+    }
+
+
+
 }
