@@ -62,6 +62,8 @@ public class FileHandler {
                         session.getSessionID() + "|" +
                                 session.getPortID() + "|" +
                                 session.getRate() + "|" +
+                                session.getBatteryCapacity() + "|" +
+                                session.getStartingPercentage() + "|" +
                                 session.getEnergyConsumed() + "|" +
                                 session.getStatus()
                 );
@@ -93,23 +95,58 @@ public class FileHandler {
 
                 String[] data = line.split("\\|");
 
-                if (data.length != 5) {
+                String sessionID;
+                String portID;
+                double rate;
+                double batteryCapacity;
+                double startingPercentage;
+                double energy;
+                String status;
+
+                // New format: 7 fields
+                if (data.length == 7) {
+
+                    sessionID = data[0];
+                    portID = data[1];
+                    rate = Double.parseDouble(data[2]);
+                    batteryCapacity = Double.parseDouble(data[3]);
+                    startingPercentage = Double.parseDouble(data[4]);
+                    energy = Double.parseDouble(data[5]);
+                    status = data[6];
+
+                }
+                // Old format: 5 fields (backward compatibility)
+                else if (data.length == 5) {
+
+                    sessionID = data[0];
+                    portID = data[1];
+                    rate = Double.parseDouble(data[2]);
+                    batteryCapacity = 0;
+                    startingPercentage = 0;
+                    energy = Double.parseDouble(data[3]);
+                    status = data[4];
+
+                } else {
                     continue;
                 }
 
-                String sessionID = data[0];
-                String portID = data[1];
-                double rate = Double.parseDouble(data[2]);
-                double energy = Double.parseDouble(data[3]);
-                String status = data[4];
+                ChargingSession session;
 
-                ChargingSession session =
-                        new ChargingSession(sessionID, portID, rate);
+                if (data.length == 7) {
+                    session = new ChargingSession(
+                            sessionID, portID, rate,
+                            batteryCapacity, startingPercentage
+                    );
+                } else {
+                    session = new ChargingSession(sessionID, portID, rate);
+                }
 
                 session.setEnergyConsumed(energy);
 
                 if (status.equals("COMPLETED")) {
                     session.endSession();
+                } else if (!status.equals("ACTIVE")) {
+                    continue;
                 }
 
                 manager.addSession(session);

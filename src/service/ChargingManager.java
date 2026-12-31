@@ -23,11 +23,28 @@ public class ChargingManager {
         this.station = station;
     }
 
-    public void addSession(ChargingSession session){
+    public void addSession(ChargingSession session) {
+
+        if (session == null) {
+            throw new IllegalArgumentException("Session cannot be null.");
+        }
+
+        if (getSessionByID(session.getSessionID()) != null) {
+            throw new IllegalArgumentException("Session already exists.");
+        }
+
         sessions.add(session);
     }
 
-    public void addPayment(Payment payment){
+    public void addPayment(Payment payment) {
+
+        if (payment == null) {
+            throw new IllegalArgumentException("Payment cannot be null.");
+        }
+
+        if (getPaymentByID(payment.getPaymentID()) != null) {
+            throw new IllegalArgumentException("Payment already exists.");
+        }
 
         payments.add(payment);
     }
@@ -53,13 +70,15 @@ public class ChargingManager {
         return null;
     }
 
-    public void startSession(String sessionID, String portID, double rate){
 
-        if (sessionID == null || sessionID.isEmpty()) {
+    public void startSession(String sessionID, String portID,
+                             double batteryCapacity, double startingPercentage) {
+
+        if (sessionID == null || sessionID.trim().isEmpty()) {
             throw new IllegalArgumentException("Session ID cannot be empty.");
         }
 
-        if (portID == null || portID.isEmpty()) {
+        if (portID == null || portID.trim().isEmpty()) {
             throw new IllegalArgumentException("Port ID cannot be empty.");
         }
 
@@ -67,32 +86,54 @@ public class ChargingManager {
             throw new IllegalArgumentException("Session ID already exists.");
         }
 
-        if (rate <= 0) {
-            throw new IllegalArgumentException("Charging rate must be greater than zero.");
+        if (batteryCapacity <= 0 || Double.isNaN(batteryCapacity)
+                || Double.isInfinite(batteryCapacity)) {
+            throw new IllegalArgumentException("Invalid battery capacity.");
+        }
+
+        if (startingPercentage < 0 || startingPercentage >= 100
+                || Double.isNaN(startingPercentage)
+                || Double.isInfinite(startingPercentage)) {
+            throw new IllegalArgumentException("Invalid starting battery percentage.");
         }
 
         ChargingPort port = station.GetPortByID(portID);
 
-        if (port == null){
+        if (port == null) {
             throw new IllegalArgumentException("Invalid port ID.");
-
         }
 
-        if (!port.IsAvailable()){
-            throw new IllegalStateException("this port is already occupied.");
-
+        if (!port.IsAvailable()) {
+            throw new IllegalStateException("This port is already occupied.");
         }
 
-        ChargingSession session = new ChargingSession(sessionID, portID, rate);
+        // Get charging rate using polymorphism
+        double rate = port.getRatePerKWh();
+
+        ChargingSession session = new ChargingSession(
+                sessionID,
+                portID,
+                rate,
+                batteryCapacity,
+                startingPercentage
+        );
 
         port.StartCharging();
         sessions.add(session);
 
         System.out.println("Charging session started successfully!");
+        System.out.println("Session ID: " + sessionID);
+        System.out.println("Port ID: " + portID);
+        System.out.println("Charging rate: Rs. " + rate + " per kWh");
     }
 
 
-    public void endSession(String sessionID, double energyConsumed){
+
+    public void endSession(String sessionID, double finalPercentage) {
+
+        if (sessionID == null || sessionID.trim().isEmpty()) {
+            throw new IllegalArgumentException("Session ID cannot be empty.");
+        }
 
         ChargingSession session = getSessionByID(sessionID);
 
@@ -101,25 +142,25 @@ public class ChargingManager {
         }
 
         if (!session.getStatus().equals("ACTIVE")) {
-            throw new IllegalStateException("Session is already completed.");
-        }
-
-        if (energyConsumed < 0) {
-            throw new IllegalArgumentException("Energy consumed cannot be negative.");
+            throw new IllegalStateException("This session is already completed.");
         }
 
         ChargingPort port = station.GetPortByID(session.getPortID());
 
         if (port == null) {
-            throw new IllegalStateException("Session's charging port was not found.");
+            throw new IllegalStateException("Charging port not found.");
         }
 
-        session.setEnergyConsumed(energyConsumed);
-        session.endSession();
+        // Calculate energy and cost using final battery percentage
+        session.endSession(finalPercentage);
 
+        // Release the charging port
         port.StopCharging();
 
-        System.out.println("Charging session ended successfully!");
+        System.out.println("\nCharging session completed successfully!");
+        System.out.println("Session ID: " + session.getSessionID());
+        System.out.println("Energy Consumed: " + session.getEnergyConsumed() + " KWH");
+        System.out.println("Total Cost: Rs. " + session.getTotalCost());
     }
 
      public void createPayment(String paymentID, String sessionID, String paymentMethod){

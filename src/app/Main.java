@@ -52,8 +52,14 @@ public class Main {
                         throw new IllegalArgumentException("Current percentage must be between 0 and 100.");
                     }
 
-                    if (PercentageRequired <= CurrentPercentage || PercentageRequired > 100) {
-                        throw new IllegalArgumentException("Required percentage must be greater than current percentage and at most 100.");
+                    if (PercentageRequired <= CurrentPercentage ||
+                            PercentageRequired > 100 ||
+                            Double.isNaN(PercentageRequired) ||
+                            Double.isInfinite(PercentageRequired)) {
+
+                        throw new IllegalArgumentException(
+                                "Required percentage must be greater than current percentage and at most 100."
+                        );
                     }
 
                 System.out.println("1. Slow Charging (AC)");
@@ -66,7 +72,7 @@ public class Main {
                     station.ShowFastPorts(PercentageRequired, BatteryCapacity,CurrentPercentage);
                 } else {
                     System.out.println("Invalid Choice");
-                    return;
+                    continue;
                 }
 
                 System.out.println("\nEnter PortID: ");
@@ -98,8 +104,7 @@ public class Main {
                 System.out.println("Enter Session ID:");
                 String SessionID = sc.next().toUpperCase();
 
-                manager.startSession(SessionID, PortID, 50);
-                } catch (IllegalArgumentException | IllegalStateException e) {
+                    manager.startSession(SessionID, PortID, BatteryCapacity, CurrentPercentage);                } catch (IllegalArgumentException | IllegalStateException e) {
                     System.out.println("Error: " + e.getMessage());
                 }
 
@@ -110,10 +115,10 @@ public class Main {
                 System.out.println("\nEnter Session ID: ");
                 String SessionID = sc.next().toUpperCase();
 
-                System.out.println("Enter Energy Consumed (KWH): ");
-                double EnergyConsumed = sc.nextDouble();
+                    System.out.println("Enter Final Battery Percentage: ");
+                    double FinalPercentage = sc.nextDouble();
 
-                manager.endSession(SessionID, EnergyConsumed);
+                    manager.endSession(SessionID, FinalPercentage);
 
                 System.out.println("Session completed!");
                 } catch (IllegalArgumentException | IllegalStateException e) {
