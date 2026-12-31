@@ -1,6 +1,7 @@
+
 package model;
 
-public class ChargingPort {
+public abstract class ChargingPort {
 
     protected String PortID;
     protected double PowerRating;
@@ -9,19 +10,17 @@ public class ChargingPort {
 
     public ChargingPort(String portID, double powerRating, String type) {
 
-        if(portID == null || portID.isEmpty()) {
-            System.out.println("PortID is invalid");
-            return;
+        if (portID == null || portID.trim().isEmpty()) {
+            throw new IllegalArgumentException("Port ID is invalid.");
         }
 
-        if(powerRating <= 0) {
-            System.out.println("Power Rating must be greater than zero");
-            return;
+        if (powerRating <= 0 || Double.isNaN(powerRating)
+                || Double.isInfinite(powerRating)) {
+            throw new IllegalArgumentException("Power rating must be greater than zero.");
         }
 
-        if(type == null || type.isEmpty()) {
-            System.out.println("Charging Type is invalid");
-            return;
+        if (type == null || type.trim().isEmpty()) {
+            throw new IllegalArgumentException("Charging type is invalid.");
         }
 
         this.PortID = portID;
@@ -29,6 +28,9 @@ public class ChargingPort {
         this.Type = type;
         this.Available = true;
     }
+
+    // Abstract method: child classes must provide their own rate
+    public abstract double getRatePerKWh();
 
     public String GetPortID() {
         return PortID;
@@ -48,9 +50,8 @@ public class ChargingPort {
 
     public void SetPortID(String portID) {
 
-        if(portID == null || portID.isEmpty()) {
-            System.out.println("PortID is invalid");
-            return;
+        if (portID == null || portID.trim().isEmpty()) {
+            throw new IllegalArgumentException("Port ID is invalid.");
         }
 
         this.PortID = portID;
@@ -58,9 +59,9 @@ public class ChargingPort {
 
     public void SetPowerRating(double powerRating) {
 
-        if(powerRating <= 0) {
-            System.out.println("Power Rating must be greater than zero");
-            return;
+        if (powerRating <= 0 || Double.isNaN(powerRating)
+                || Double.isInfinite(powerRating)) {
+            throw new IllegalArgumentException("Invalid power rating.");
         }
 
         this.PowerRating = powerRating;
@@ -72,79 +73,75 @@ public class ChargingPort {
 
     public void StartCharging() {
 
-        if(Available) {
+        if (Available) {
             System.out.println("Charging Started at " + PortID + " port");
-
             Available = false;
-        }
-        else {
+        } else {
             System.out.println(PortID + " port not Available");
         }
     }
 
     public void StopCharging() {
 
-        if(!Available) {
+        if (!Available) {
             System.out.println("Charging Stopped at " + PortID + " port");
-
             Available = true;
-        }
-        else {
-            System.out.println(PortID + " port is already available or " + "Vehicle is not Charging before");
+        } else {
+            System.out.println(PortID + " port is already available.");
         }
     }
 
-    public double CalculateChargingTime(double PercentageRequired, double BatteryCapacity, double CurrentPercentage) {
+    public double CalculateChargingTime(double PercentageRequired,
+                                        double BatteryCapacity,
+                                        double CurrentPercentage) {
 
-        if(BatteryCapacity <= 0 ) {
-            System.out.println("Invalid Battery Information");
-            return 0;
+        if (BatteryCapacity <= 0 || Double.isNaN(BatteryCapacity)
+                || Double.isInfinite(BatteryCapacity)) {
+            throw new IllegalArgumentException("Invalid battery capacity.");
         }
-        if(CurrentPercentage<0 || CurrentPercentage>=100){
-            System.out.println("Invalid Current Percentage");
-            return 0;
+
+        if (CurrentPercentage < 0 || CurrentPercentage >= 100
+                || Double.isNaN(CurrentPercentage)
+                || Double.isInfinite(CurrentPercentage)) {
+            throw new IllegalArgumentException("Invalid current percentage.");
         }
-        if(PercentageRequired<=0 || PercentageRequired>100){
-            System.out.println("Invalid Percentage Required");
-            return 0;
+
+        if (PercentageRequired <= CurrentPercentage || PercentageRequired > 100
+                || Double.isNaN(PercentageRequired)
+                || Double.isInfinite(PercentageRequired)) {
+            throw new IllegalArgumentException("Invalid required percentage.");
         }
-        if(PercentageRequired<=CurrentPercentage){
-            System.out.println("Invalid Charging Percentage");
-            return 0;
-        }
-        double RemainingPercentage=PercentageRequired-CurrentPercentage;
+
+        double RemainingPercentage = PercentageRequired - CurrentPercentage;
 
         double RequiredEnergy = BatteryCapacity * RemainingPercentage / 100;
 
-        return (RequiredEnergy / PowerRating)*60;
+        return (RequiredEnergy / PowerRating) * 60;
     }
-
 
     public String ConvertTime(double Time) {
 
         int TotalMinutes = (int) Time;
 
         int Hours = TotalMinutes / 60;
-
         int Minutes = TotalMinutes % 60;
 
         return Hours + " hours " + Minutes + " mins";
     }
 
-    public void Display(double PercentageRequired, double BatteryCapacity,double CurrentPercentage,double RequiredPercentage) {
+    public void Display(double PercentageRequired, double BatteryCapacity,
+                        double CurrentPercentage, double RequiredPercentage) {
 
         System.out.println("Port ID: " + GetPortID());
-
         System.out.println("Type: " + GetType());
-
         System.out.println("Power Rating: " + GetPowerRating() + " kW");
-
+        System.out.println("Rate: Rs. " + getRatePerKWh() + " per kWh");
         System.out.println("Available: " + Available);
 
-        double Time = CalculateChargingTime(PercentageRequired, BatteryCapacity,CurrentPercentage);
+        double Time = CalculateChargingTime(
+                PercentageRequired, BatteryCapacity, CurrentPercentage);
 
-        System.out.println("Total Charged Percentage: "+RequiredPercentage+"%");
-
+        System.out.println("Total Charged Percentage: " + RequiredPercentage + "%");
         System.out.println("Charging Time: " + ConvertTime(Time));
     }
 }
