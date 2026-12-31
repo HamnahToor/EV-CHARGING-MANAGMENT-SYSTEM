@@ -23,11 +23,28 @@ public class ChargingManager {
         this.station = station;
     }
 
-    public void addSession(ChargingSession session){
+    public void addSession(ChargingSession session) {
+
+        if (session == null) {
+            throw new IllegalArgumentException("Session cannot be null.");
+        }
+
+        if (getSessionByID(session.getSessionID()) != null) {
+            throw new IllegalArgumentException("Session already exists.");
+        }
+
         sessions.add(session);
     }
 
-    public void addPayment(Payment payment){
+    public void addPayment(Payment payment) {
+
+        if (payment == null) {
+            throw new IllegalArgumentException("Payment cannot be null.");
+        }
+
+        if (getPaymentByID(payment.getPaymentID()) != null) {
+            throw new IllegalArgumentException("Payment already exists.");
+        }
 
         payments.add(payment);
     }
