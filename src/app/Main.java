@@ -98,8 +98,7 @@ public class Main {
                 System.out.println("Enter Session ID:");
                 String SessionID = sc.next().toUpperCase();
 
-                manager.startSession(SessionID, PortID, 50);
-                } catch (IllegalArgumentException | IllegalStateException e) {
+                    manager.startSession(SessionID, PortID, BatteryCapacity, CurrentPercentage);                } catch (IllegalArgumentException | IllegalStateException e) {
                     System.out.println("Error: " + e.getMessage());
                 }
 
@@ -110,10 +109,10 @@ public class Main {
                 System.out.println("\nEnter Session ID: ");
                 String SessionID = sc.next().toUpperCase();
 
-                System.out.println("Enter Energy Consumed (KWH): ");
-                double EnergyConsumed = sc.nextDouble();
+                    System.out.println("Enter Final Battery Percentage: ");
+                    double FinalPercentage = sc.nextDouble();
 
-                manager.endSession(SessionID, EnergyConsumed);
+                    manager.endSession(SessionID, FinalPercentage);
 
                 System.out.println("Session completed!");
                 } catch (IllegalArgumentException | IllegalStateException e) {
