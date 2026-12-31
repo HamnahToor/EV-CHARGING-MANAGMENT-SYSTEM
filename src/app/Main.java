@@ -52,8 +52,14 @@ public class Main {
                         throw new IllegalArgumentException("Current percentage must be between 0 and 100.");
                     }
 
-                    if (PercentageRequired <= CurrentPercentage || PercentageRequired > 100) {
-                        throw new IllegalArgumentException("Required percentage must be greater than current percentage and at most 100.");
+                    if (PercentageRequired <= CurrentPercentage ||
+                            PercentageRequired > 100 ||
+                            Double.isNaN(PercentageRequired) ||
+                            Double.isInfinite(PercentageRequired)) {
+
+                        throw new IllegalArgumentException(
+                                "Required percentage must be greater than current percentage and at most 100."
+                        );
                     }
 
                 System.out.println("1. Slow Charging (AC)");
@@ -66,7 +72,7 @@ public class Main {
                     station.ShowFastPorts(PercentageRequired, BatteryCapacity,CurrentPercentage);
                 } else {
                     System.out.println("Invalid Choice");
-                    return;
+                    continue;
                 }
 
                 System.out.println("\nEnter PortID: ");
