@@ -12,13 +12,13 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
-import java.io.PrintWriter;
+import java.io.BufferedWriter;
 import java.io.IOException;
 
 public class FileHandler {
 
-    private static final String SESSION_FILE = "sessions.txt";
-    private static final String PAYMENT_FILE = "payments.txt";
+    private static final String SESSION_FILE = "data/sessions.txt";
+    private static final String PAYMENT_FILE = "data/payments.txt";
 
     // SAVE ALL DATA
 
@@ -51,14 +51,13 @@ public class FileHandler {
 
     private static void saveSessions(ChargingManager manager) {
 
-        try {
-            PrintWriter writer = new PrintWriter(new FileWriter(SESSION_FILE));
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(SESSION_FILE))) {
 
             for (int i = 0; i < manager.getSessions().size(); i++) {
 
                 ChargingSession session = manager.getSessions().get(i);
 
-                writer.println(
+                writer.write(
                         session.getSessionID() + "|" +
                                 session.getPortID() + "|" +
                                 session.getRate() + "|" +
@@ -67,9 +66,9 @@ public class FileHandler {
                                 session.getEnergyConsumed() + "|" +
                                 session.getStatus()
                 );
-            }
 
-            writer.close();
+                writer.newLine();
+            }
 
         } catch (IOException e) {
             System.out.println("Error saving sessions: " + e.getMessage());
@@ -173,22 +172,21 @@ public class FileHandler {
 
     private static void savePayments(ChargingManager manager) {
 
-        try {
-            PrintWriter writer = new PrintWriter(new FileWriter(PAYMENT_FILE));
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(PAYMENT_FILE))) {
 
             for (int i = 0; i < manager.getPayments().size(); i++) {
 
                 Payment payment = manager.getPayments().get(i);
 
-                writer.println(
+                writer.write(
                         payment.getPaymentID() + "|" +
                                 payment.getSession().getSessionID() + "|" +
                                 payment.getPaymentMethod() + "|" +
                                 payment.getPaymentStatus()
                 );
-            }
 
-            writer.close();
+                writer.newLine();
+            }
 
         } catch (IOException e) {
             System.out.println("Error saving payments: " + e.getMessage());
