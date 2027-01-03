@@ -2,11 +2,11 @@ package model;
 
 
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.io.PrintWriter;
 import java.util.ArrayList;
 
 public class ElectricVehicle {
@@ -126,17 +126,24 @@ public static boolean update(String id, String model, String regNo, double capac
         v.setBatteryCapacity(capacity);
           return true;
 }
-private static final String FILE_NAME = "vehicles.txt";
+private static final String FILE_NAME = "data/vehicles.txt";
 
-public static void saveToFile() {
+    public static void saveToFile() {
 
-    try (PrintWriter out = new PrintWriter (new FileWriter(FILE_NAME))) {
-        for (ElectricVehicle v :vehicles) {
-            out.println(v.vehicleId + "|"+ v.model +"|" + v.registrationNumber+"|" + v.batteryCapacity + "|" + v.owner.getCustomerId());
+        try (BufferedWriter out = new BufferedWriter(new FileWriter(FILE_NAME))) {
+
+            for (ElectricVehicle v : vehicles) {
+
+                out.write(v.vehicleId + "|" + v.model + "|" +
+                        v.registrationNumber + "|" + v.batteryCapacity +
+                        "|" + v.owner.getCustomerId());
+
+                out.newLine();
+            }
+
+        } catch (IOException e) {
+            System.out.println("Could not save vehicles: " + e.getMessage());
         }
-    } catch (IOException e) {
-          System.out.println("Could not save vehicles: " + e.getMessage());
-    }
 }
 public static void loadFromFile() {
     File file = new File(FILE_NAME);
